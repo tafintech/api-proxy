@@ -1,0 +1,23 @@
+{
+  "name": "apis-access",
+  "version": "1.0.0",
+  "description": "CLI tools for generating Firebase bearer tokens via service account",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "firebase-token": "node tools/firebase-token.js",
+    "pilotai-token": "node tools/pilotai-token.js",
+    "proxy": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1",
+    "firebase-admin": "^13.0.2",
+    "google-auth-library": "^9.15.1",
+    "http-proxy-middleware": "^3.0.5"
+  }
+}

@@ -10,7 +10,7 @@
  *
  * Required .env vars:
  *   FIREBASE_EMAIL    - default user email (overridden by CLI arg)
- *   FIREBASE_SA_JSON  - service account JSON as string
+ *   FIREBASE_SA_JSON  - service account JSON as base64-encoded string
  */
 
 const axios = require('axios');
@@ -25,7 +25,9 @@ function validateEnv() {
 }
 
 function getSA() {
-  return JSON.parse(process.env.FIREBASE_SA_JSON);
+  const raw = process.env.FIREBASE_SA_JSON;
+  const json = Buffer.from(raw, 'base64').toString('utf8');
+  return JSON.parse(json);
 }
 
 // ── Init Admin SDK ───────────────────────────────────────────
